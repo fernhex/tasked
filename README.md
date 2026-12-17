@@ -26,7 +26,9 @@ Tasks apps; the tag just travels along in the notes.
 
 ## Install
 
-No Google Cloud setup needed: install, then `tasked login`.
+tasked does not ship a built-in Google sign-in client yet, so you need your
+own (free) Google OAuth client before `tasked login` works. It takes a few
+minutes: see [Setting up an OAuth client](#setting-up-an-oauth-client).
 
 ### Prebuilt binaries (Linux, Windows)
 
@@ -72,6 +74,7 @@ A dev shell with Go, gopls, and just is available via `nix develop`.
 ## Quick start
 
 ```sh
+export TASKED_CLIENT_ID=… TASKED_CLIENT_SECRET=…   # your OAuth client (see below)
 tasked login                # sign in with Google (opens browser)
 tasked add                  # create a task: title, notes, due date, priority
 tasked ls                   # tasks sorted by priority, then due date
@@ -147,15 +150,16 @@ tasked ls --priority p1
 ## Signing in
 
 `tasked login` uses the standard installed-app OAuth flow (browser sign-in
-with a loopback redirect and PKCE) with tasked's own public OAuth client, so
-there is nothing to set up. Sign-in tokens are stored per profile under
-`~/.config/tasked/tokens/`, readable only by you; nothing is sent anywhere
-except Google.
+with a loopback redirect and PKCE). Sign-in tokens are stored per profile
+under `~/.config/tasked/tokens/`, readable only by you; nothing is sent
+anywhere except Google.
 
-### Using your own OAuth client
+### Setting up an OAuth client
 
-If you'd rather use your own Google Cloud project (for your own API quota, or
-because your Google Workspace admin blocks third-party apps):
+tasked has no built-in OAuth client yet, so for now every user signs in with
+their own. A built-in client is planned; once it ships, these steps become
+optional (useful for your own API quota, or if your Google Workspace admin
+blocks third-party apps).
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), create a
    project and enable the **Google Tasks API**.

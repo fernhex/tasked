@@ -12,8 +12,8 @@
       packages = forAllSystems (pkgs: rec {
         default = tasked;
 
-        # Signs in with tasked's built-in public OAuth client; users can set
-        # TASKED_CLIENT_ID/SECRET at runtime to use their own instead.
+        # There is no built-in OAuth client yet: users set
+        # TASKED_CLIENT_ID/SECRET at runtime to their own Desktop app client.
         tasked = pkgs.buildGoModule rec {
           pname = "tasked";
           version = "0.2.0-rc.1";

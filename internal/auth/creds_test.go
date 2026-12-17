@@ -2,9 +2,24 @@ package auth
 
 import (
 	"errors"
+	"os"
 	"strings"
 	"testing"
 )
+
+// TestBuiltinClientReleaseReady guards releases: the release workflow sets
+// TASKED_REQUIRE_BUILTIN_CLIENT=1 so a tag can't be published while the
+// built-in client is empty and the README still tells users to bring their
+// own. It is skipped in normal test runs.
+func TestBuiltinClientReleaseReady(t *testing.T) {
+	if os.Getenv("TASKED_REQUIRE_BUILTIN_CLIENT") != "1" {
+		t.Skip("set TASKED_REQUIRE_BUILTIN_CLIENT=1 to check the built-in client")
+	}
+	if builtinClient.ID == "" || builtinClient.Secret == "" {
+		t.Fatal("builtinClient in internal/auth/builtin.go is empty: fill it in " +
+			"(docs/oauth-app.md) before releasing, or drop this check from the release workflow")
+	}
+}
 
 // setClients sets the env override and the built-in client for one test.
 func setClients(t *testing.T, envID, envSecret string, builtin Client) {

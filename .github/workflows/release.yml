@@ -33,6 +33,14 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test -race ./...
+      # A final release (no hyphen in the tag) needs the built-in OAuth client;
+      # pre-releases may ship without it, since the README then says users
+      # bring their own client.
+      - name: built-in OAuth client is set (final releases only)
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          TASKED_REQUIRE_BUILTIN_CLIENT: "1"
+        run: go test ./internal/auth -run '^TestBuiltinClientReleaseReady$' -v
 
   release:
     needs: test
